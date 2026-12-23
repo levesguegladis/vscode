@@ -43,10 +43,7 @@ jobs:
           persist-credentials: false
 
       - name: Detect missing caches
-        id: detect
-        uses: ./.github/actions/detect-missing-caches
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m pip install --upgrade pip; python manage.py test
 
   compile:
     name: Compile
